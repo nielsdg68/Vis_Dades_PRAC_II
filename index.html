@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui dibuixa Magic?</title>
+<meta name="description" content="33 anys d'il·lustradores i il·lustradors de Magic: The Gathering, explicats amb dades.">
+<meta name="theme-color" content="#14151f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314151f'/%3E%3Ccircle cx='11' cy='18' r='6' fill='%23d9822b'/%3E%3Ccircle cx='22' cy='12' r='5' fill='%234a7ae0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#explora">Salta a l'explorador</a>
+
+<header class="hero">
+  <h1>Qui dibuixa <em>Magic</em>?</h1>
+  <p class="lead">Cada carta porta una signatura petita a baix de tot. N'hem llegit <span data-v="illustrations"></span>, de 1993 a 2026, per saber quantes són de dones i què els han encarregat.</p>
+  <a class="cue" href="#endevina">Comença <span aria-hidden="true">↓</span></a>
+</header>
+
+<main>
+<section id="endevina" class="guess" aria-labelledby="guess-h">
+  <div class="wrap">
+    <h2 id="guess-h">Primer, dibuixa-ho tu</h2>
+    <p>El 1993, el 24&nbsp;% dels artistes actius al joc eren dones. Com creus que ha canviat des d'aleshores? Arrossega sobre el gràfic per traçar la teva línia.</p>
+    <div class="guess-box">
+      <svg id="guess" tabindex="0" role="application" aria-label="Gràfic per dibuixar la teva predicció del percentatge de dones, de 1993 a 2026. Fletxes esquerra i dreta per canviar d'any, amunt i avall per canviar el valor."></svg>
+    </div>
+    <div class="guess-actions">
+      <button id="reveal" class="primary">Mostra la resposta</button>
+      <button id="redo" hidden>Torna-ho a provar</button>
+      <p id="guess-out" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="scrolly" aria-label="La història, pas a pas">
+  <figure class="stage">
+    <canvas id="story" role="img" aria-label=""></canvas>
+    <div class="tip" id="tip" hidden></div>
+  </figure>
+  <div class="steps">
+    <article class="step" data-scene="all">
+      <h2>Cada punt és un artista</h2>
+      <p>Són els <b data-v="total"></b> artistes que han signat deu il·lustracions o més. Junts han fet el 90&nbsp;% de l'art del joc.</p>
+      <p class="hint">Passa per sobre d'un punt per veure'n la fitxa.</p>
+    </article>
+    <article class="step" data-scene="gender">
+      <h2>Per cada dona, gairebé cinc homes</h2>
+      <p><i class="sw w"></i>Hi ha <b data-v="n.w"></b> dones i <i class="sw m"></i><b data-v="n.m"></b> homes. <i class="sw u"></i>De <b data-v="n.u"></b> artistes no en sabem el gènere, i <i class="sw o"></i><b data-v="n.o"></b> signatures són d'empreses o col·lectius.</p>
+    </article>
+    <article class="step" data-scene="source">
+      <h2>Què sabem i què inferim</h2>
+      <p><i class="sw d"></i>Un punt ple vol dir que una font explícita documenta el gènere: Wikidata, una entrevista o un portafolis. Passa amb <b data-v="w.doc.n"></b> dones i <b data-v="m.doc.n"></b> homes.</p>
+      <p><i class="sw i"></i>Un punt buit vol dir que l'hem inferit pel nom, i pot ser erroni. Són <b data-v="w.inf.n"></b> dones i <b data-v="m.inf.n"></b> homes, dos de cada tres.</p>
+    </article>
+    <article class="step" data-scene="debut">
+      <h2>Quan va arribar cadascú</h2>
+      <p>Ara cada punt cau a l'any de la seva primera il·lustració. Les <i class="sw w"></i>dones són a la base de cada columna.</p>
+      <p>Al principi n'hi ha: el 1993 van ser 6 dels primers 25 artistes.</p>
+    </article>
+    <article class="step" data-scene="gap">
+      <h2>Vuit anys gairebé buits</h2>
+      <p>Entre el 2000 i el 2007 debuten <b data-v="debut.gap.t"></b> artistes de gènere conegut. Només <b data-v="debut.gap.w"></b> és dona: la Martina Pilcerova, el 2003.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita: <b data-v="debut.gap.dw"></b> dona de <b data-v="debut.gap.dt"></b>.</p>
+    </article>
+    <article class="step" data-scene="wave">
+      <h2>L'onada del 2020</h2>
+      <p>El joc publica més il·lustracions que mai i s'obre a molts artistes nous. Entre el 2020 i el 2022 arriben <b data-v="debut.wave.w"></b> dones entre <b data-v="debut.wave.t"></b> debutants, el <b data-v="wavePct"></b>.</p>
+      <p>Des del 2023 la proporció torna a baixar: <b data-v="debut.late.w"></b> de <b data-v="debut.late.t"></b>, el <b data-v="latePct"></b>.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita, entre el 2020 i el 2022: <b data-v="debut.wave.dw"></b> dones de <b data-v="debut.wave.dt"></b>, el <b data-v="waveDoc"></b>.</p>
+    </article>
+    <article class="step" data-scene="share">
+      <h2>Cau, puja i s'atura</h2>
+      <p>Les dones passen del 27,5&nbsp;% dels artistes actius el 1994 al 4,1&nbsp;% el 2002. El 2021 tornen a superar el 20&nbsp;%, i des d'aleshores la corba és plana.</p>
+      <p>Entre el 2003 i el 2020, la seva part de les il·lustracions va sovint per sota de la seva part dels artistes.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita, la forma és la mateixa: <b data-v="dp.2002" data-u="%"></b> el 2002 i <b data-v="dp.2021" data-u="%"></b> el 2021. Però el 2026 baixa al <b data-v="dp.2026" data-u="%"></b>.</p>
+    </article>
+    <article class="step" data-scene="rarity">
+      <h2>Els toquen pitjors encàrrecs?</h2>
+      <p>Les cartes rares i mítiques són les més visibles. Quina part de l'obra de cadascú representen? La mediana és del <b data-v="w.rm" data-u="%"></b> entre les dones i del <b data-v="m.rm" data-u="%"></b> entre els homes.</p>
+      <p>Sembla que les dones en reben més. Però falta una dada.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita: <b data-v="w.doc.rm" data-u="%"></b> i <b data-v="m.doc.rm" data-u="%"></b>.</p>
+    </article>
+    <article class="step" data-scene="cohort">
+      <h2>És la generació, no el gènere</h2>
+      <p>Avui es fan més rares que abans, i moltes dones han arribat fa poc. Si comparem artistes de la mateixa dècada de debut, les medianes s'acosten: <b data-v="w.decades.2020.rm" data-u="%"></b> i <b data-v="m.decades.2020.rm" data-u="%"></b> als anys 2020.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita, als anys 2020: <b data-v="w.doc.decades.2020.rm" data-u="%"></b> i <b data-v="m.doc.decades.2020.rm" data-u="%"></b>.</p>
+    </article>
+    <article class="step" data-scene="price">
+      <h2>El mercat no hi veu diferència</h2>
+      <p>Comparem cada carta amb les de la mateixa raresa i el mateix any. Un 1 vol dir que val el que és habitual. La mediana és <b data-v="w.pp"></b> per a elles i <b data-v="m.pp"></b> per a ells.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita: <b data-v="w.doc.pp"></b> i <b data-v="m.doc.pp"></b>.</p>
+    </article>
+    <article class="step" data-scene="retention">
+      <h2>Qui entra, es queda</h2>
+      <p>Cinc anys després de debutar, continuen publicant el <b data-v="w.ret" data-u="%"></b> de les dones i el <b data-v="m.ret" data-u="%"></b> dels homes. La diferència és massa petita per ser concloent.</p>
+      <p class="hint">Només compta qui ha arribat a deu il·lustracions: no veiem qui va plegar abans.</p>
+      <p class="src"><i class="sw d"></i>Només amb font explícita, l'ordre s'inverteix: <b data-v="w.doc.ret" data-u="%"></b> de les dones i <b data-v="m.doc.ret" data-u="%"></b> dels homes.</p>
+    </article>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <div class="wrap">
+    <h2 id="end-h">La diferència és a l'entrada</h2>
+    <p>Un cop dins, dones i homes de la mateixa generació reben encàrrecs semblants, es venen a preus semblants i duren si fa no fa el mateix. El que canvia és quantes dones hi arriben, i fa cinc anys que aquesta xifra no es mou: <b>una de cada cinc</b>.</p>
+  </div>
+</section>
+
+<section id="explora" class="explore" aria-labelledby="exp-h">
+  <div class="wrap wide">
+    <h2 id="exp-h">Explora els 854 artistes</h2>
+    <p>Tria què compara cada eix, filtra i busca una firma que coneguis.</p>
+    <form class="controls" onsubmit="return false">
+      <label>Eix horitzontal <select id="ax"></select></label>
+      <label>Eix vertical <select id="ay"></select></label>
+      <label>Debut des de <select id="from"></select></label>
+      <label>fins a <select id="to"></select></label>
+      <label class="grow">Cerca un artista <input id="q" type="search" list="names" autocomplete="off" placeholder="Rebecca Guay"></label>
+      <datalist id="names"></datalist>
+      <fieldset><legend>Mostra</legend>
+        <label class="chk"><input type="checkbox" name="g" value="w" checked><i class="sw w"></i>Dones</label>
+        <label class="chk"><input type="checkbox" name="g" value="m" checked><i class="sw m"></i>Homes</label>
+        <label class="chk"><input type="checkbox" name="g" value="u" checked><i class="sw u"></i>Desconegut</label>
+        <label class="chk"><input type="checkbox" name="g" value="o" checked><i class="sw o"></i>Col·lectiu</label>
+        <label class="chk"><input type="checkbox" id="doc"><i class="sw d"></i>Només amb font explícita</label>
+      </fieldset>
+    </form>
+    <div class="exp-grid">
+      <div class="exp-plot"><canvas id="explorer" tabindex="0" role="application" aria-label="Diagrama de dispersió d'artistes. Fletxes esquerra i dreta per recórrer els punts."></canvas></div>
+      <aside id="card" aria-live="polite"></aside>
+    </div>
+    <p class="summary" id="summary" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="method" aria-labelledby="met-h">
+  <div class="wrap">
+    <h2 id="met-h">Com s'ha fet</h2>
+    <details>
+      <summary>D'on surten les dades</summary>
+      <p>Les il·lustracions són del fitxer <a href="https://scryfall.com/docs/api/bulk-data">Unique Artwork de Scryfall</a>, descarregat el 13 de novembre de 2026. S'hi han exclòs fitxes, emblemes, edicions humorístiques i cartes només digitals. Una il·lustració amb dues firmes compta per a tots dos artistes.</p>
+    </details>
+    <details>
+      <summary>Com sabem el gènere, i què no sabem</summary>
+      <p>El gènere no consta a les cartes. S'ha obtingut de Wikidata, d'entrevistes i portafolis o, quan no hi havia res més, s'ha inferit pel nom. La inferència s'equivoca de vegades i només distingeix homes i dones, de manera que no recull les persones no binàries.</p>
+      <p>Hi ha font explícita per a <b data-v="docN"></b> artistes i inferència per a <b data-v="infN"></b>. Els punts plens i buits ho distingeixen a partir del tercer pas i a l'explorador, i a cada resultat indiquem què surt només amb les fonts explícites. Els <b data-v="n.u"></b> de gènere desconegut formen una categoria pròpia.</p>
+      <p>El nom complet només hi surt quan no hem inferit el gènere. Si és inferit, hi ha el nom de pila amb la indicació «inferit» i cap enllaç.</p>
+      <p>Els percentatges es calculen sobre artistes de gènere conegut amb deu il·lustracions o més. El 2025 i el 2026 aquest grup cobreix només dues terceres parts de les il·lustracions, perquè molts artistes nous encara no arriben a deu.</p>
+    </details>
+    <details>
+      <summary>Què vol dir cada mesura</summary>
+      <p><b>Rares i mítiques:</b> part de l'obra d'un artista en cartes d'aquestes dues rareses. <b>Prima de preu:</b> preu actual de la carta a Cardmarket dividit per la mediana de les cartes de la mateixa raresa i any; per a cada artista, la mediana. <b>Continuïtat:</b> té alguna il·lustració publicada cinc anys o més després del debut. Només es calcula per a debuts fins al 2021.</p>
+    </details>
+    <details>
+      <summary>Taula de dades per any</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Taula de dades per any"><table id="table"><caption>Artistes actius i il·lustracions per any, percentatges sobre gènere conegut</caption></table></div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Niels de Graaf Sousa. Visualització de dades, Universitat Oberta de Catalunya, 2026.</p>
+    <p>Dades de Scryfall, Wikidata i MTG Wiki. Projecte acadèmic no oficial, sense relació amb Wizards of the Coast ni el seu suport.</p>
+  </div>
+</footer>
+<script src="data/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
